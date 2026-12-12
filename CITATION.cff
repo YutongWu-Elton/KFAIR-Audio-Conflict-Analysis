@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying K-FAIR manuscript when using these research artifacts."
+title: "K-FAIR: Factorial Intervention, Causal Localization, and Parameter-Efficient Repair of Semantic–Prosodic Conflict in a Dual-Stream Audio LLM"
+type: software
+authors:
+  - family-names: Wu
+    given-names: Yutong
+    orcid: "https://orcid.org/0009-0004-4651-6595"
+  - family-names: Zhang
+    given-names: Fan
+repository-code: "https://github.com/YutongWu-Elton/KFAIR-Audio-Conflict-Analysis"
+url: "https://github.com/YutongWu-Elton/KFAIR-Audio-Conflict-Analysis"
+abstract: "Research artifacts for controlled stream interventions, causal localization, and parameter-efficient repair in audio language models. Accompanying manuscript submitted to ICASSP 2027."

@@ -1,37 +1,99 @@
-# K-FAIR: Semantic–Prosodic Conflict Analysis and Repair in Kimi-Audio
+# K-FAIR
 
-This repository is the complete research artifact for an ongoing study of how Kimi-Audio-7B-Instruct resolves conflicts between lexical meaning and vocal emotion. It contains the experiment code, data manifests, per-example predictions, statistics, figures, checkpoints, logs, failed attempts, and Chinese progress reports produced from the beginning of the project through the current stage.
+**Factorial Intervention, Causal Localization, and Parameter-Efficient Repair of Semantic–Prosodic Conflict in a Dual-Stream Audio LLM**
 
-The central finding is not that the model “cannot hear prosody.” Factorial interventions show that continuous acoustic features strongly affect internal emotion scores. However, on explicit semantic–prosodic conflicts, the final answer can still be biased toward lexical meaning. Activation patching localizes a causally sensitive late-layer region, and small frozen-backbone repair modules substantially improve acoustic-emotion following.
+Yutong Wu and Fan Zhang
 
-## Start here
+Research code and artifacts accompanying the manuscript submitted to **ICASSP 2027**. Submission does not imply acceptance. See [citation metadata](CITATION.cff).
 
-For a human reader:
+K-FAIR studies how Kimi-Audio uses its discrete and continuous audio representations for emotion recognition. It combines controlled stream interventions, layer-wise readouts, activation patching, and small frozen-backbone repair modules. Qwen2.5-Omni provides an additional behavioral and repair evaluation.
 
-1. Read [`PROJECT_INDEX.md`](PROJECT_INDEX.md).
-2. Read [`reports/KFAIR_中文阶段总报告.md`](reports/KFAIR_中文阶段总报告.md) for the earlier mechanism stage.
-3. Read [`reports/KFAIR_本次工作总报告_三项优先工作与实践验证.md`](reports/KFAIR_本次工作总报告_三项优先工作与实践验证.md) for the latest work.
-4. Use [`CLAIMS_AND_EVIDENCE.md`](CLAIMS_AND_EVIDENCE.md) to trace every major claim to raw results.
+## Method and scope
 
-For Claude Code or another coding agent: read [`CLAUDE.md`](CLAUDE.md) first and follow its reading order.
+1. **Intervene on native streams.** Combine representations from same-speaker, same-text recordings with different emotions in a 2×2 design.
+2. **Trace and intervene on hidden states.** Use logit lens and decision-position activation patching to examine where changes affect the emotion readout.
+3. **Train a small repair.** Add a rank-8 residual adapter at one layer while freezing the backbone; compare against equal-parameter LoRA and simpler baselines.
+4. **Evaluate beyond the training split.** Use six-fold actor validation, external EMIS evaluation, realistic audio distortions, ASR checks, and a second model.
 
-## Headline results
+The controlled RAVDESS/TESS combinations are **stream-source emotion conflicts**, not different lexical meanings: their text is held fixed, and neither stream is a pure semantic/prosodic representation. EMIS separately tests explicit semantic–prosodic conflicts. See [interpretation and limitations](docs/limitations.md).
 
-- The held-out-actor baseline SER is 41.15% on the controlled RAVDESS factorial task.
-- A 57,344-parameter layer-25 decision-token adapter reaches 90.63% SER.
-- A 57,344-parameter layer-22 full-sequence adapter reaches 91.67% SER and 92.71% acoustic following on conflict cells.
-- An equal-parameter ordinary LoRA reaches 88.02% SER; it is weaker on clean conflict accuracy but more stable under additive white noise.
-- On all 1,248 post-model-release EMIS samples, the Kimi baseline follows acoustic emotion on 43.59% of 936 conflict cases. RAVDESS-trained decision adapters reach 49.15% ± 1.34% across three seeds; all three paired conflict comparisons are significant, while the modest absolute gain still leaves substantial cross-domain headroom.
-- On the current 32-utterance short-sentence ASR preservation check, all compared methods retain 0 WER.
+## Main results
 
-These numbers are specific to the documented controlled tasks. They must not be presented as general real-world accuracy.
+RAVDESS six-fold held-out-actor evaluation, all 24 actors. Seeds are averaged within each fold before computing mean ± sample SD across six folds. Values are percentages.
 
-## What is and is not included
+| Method | Trainable parameters | Emotion accuracy | Conflict acoustic following |
+| --- | ---: | ---: | ---: |
+| Frozen Kimi-Audio | 0 | 43.7 ± 9.2 | 42.5 |
+| Decision adapter, layer 25 | 57,344 | 75.5 ± 11.0 | 76.0 |
+| Full-sequence adapter, layer 22 | 57,344 | 76.1 ± 6.3 | 75.9 |
+| LoRA, layer 22 | 57,344 | 78.0 ± 10.3 | 78.0 |
 
-Included: all research-relevant source code, patches, manifests, reports, figures, structured results, raw predictions, run logs, and small adapter/LoRA checkpoints.
+Source: [saved aggregate](results/statistics/actor_cv6_aggregate.csv). Recompute it from predictions with the command below. Earlier single-split results are historical experiments, not the main six-fold estimates.
 
-Not redistributed: Kimi-Audio model weights, Python virtual environments/caches, and original RAVDESS/TESS/EMIS audio. See [`DATA.md`](DATA.md), [`MODEL.md`](MODEL.md), and [`REPRODUCE.md`](REPRODUCE.md).
+- **External evaluation:** on 936 conflict cases within the 1,248-example EMIS set, acoustic following increases from 43.6% to 49.2% with the decision adapter; full-sequence adapter and LoRA reach 47.0% and 47.8%.
+- **Preservation:** expanded ASR evaluation covers 192 RAVDESS and 192 TESS utterances; the largest reported micro-WER change is 0.35 percentage points.
+- **Robustness:** evaluations include measured room reverberation, real noise, and G.711 processing.
+- **Second model:** separately trained Qwen repairs improve the tested RAVDESS split; EMIS zero-shot transfer remains weak. Qwen causal localization was not reproduced.
 
-## Repository status
+LoRA has the highest six-fold mean accuracy. The study does not establish that causal localization is necessary for repair or that the selected layers are uniquely optimal.
 
-This is a research snapshot intended for advisor review and paper drafting, not a final camera-ready release. See [`LIMITATIONS.md`](LIMITATIONS.md) before writing strong claims.
+## Quick start: verify Table 2 without a GPU
+
+Requires Python 3.9+ and only its standard library. No audio or model download is needed.
+
+```bash
+git clone https://github.com/YutongWu-Elton/KFAIR-Audio-Conflict-Analysis.git
+cd KFAIR-Audio-Conflict-Analysis
+python scripts/reproduce_table2.py --check
+```
+
+This recomputes all Table 2 metrics from 11,520 saved prediction records and checks them against the archived aggregate. It prints the table and writes nothing by default. To export:
+
+```bash
+python scripts/reproduce_table2.py --check --output /path/to/table2.csv
+```
+
+## Reproduce the experiments
+
+- [Environment, GPU workflow, and experiment entry points](docs/reproduction.md)
+- [Paper table/figure to artifact mapping](docs/paper_results.md)
+- [Data, model sources, and evaluation splits](docs/data_and_models.md)
+- [Checkpoint inventory and usage](checkpoints/README.md)
+- [Artifact provenance](provenance/README.md)
+
+The original experiments used an NVIDIA A800 80 GB. The GPU scripts retain the historical filesystem layout; their requirements and path adaptation are documented explicitly. The portable CPU verifier above is independent of that layout.
+
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| `code/` | Kimi upstream implementation plus experiment and analysis scripts |
+| `root_scripts/` | Original stream-intervention runners and patches |
+| `scripts/` | Portable result verification tools |
+| `environment/` | Recorded dependency specifications |
+| `manifests/` | Sample lists and pairing records |
+| `checkpoints/` | Small learned adapters and LoRA modules, not backbone weights |
+| `results/` | Statistics, per-example predictions, figures, and execution logs |
+| `docs/` | Paper-oriented reproduction and interpretation guides |
+| `provenance/` | Source revisions and artifact integrity records |
+| `reports/`, `archive/` | Historical technical records; not the main result specification |
+
+## Citation
+
+```bibtex
+@unpublished{wu2026kfair,
+  title = {K-FAIR: Factorial Intervention, Causal Localization, and Parameter-Efficient Repair of Semantic–Prosodic Conflict in a Dual-Stream Audio LLM},
+  author = {Wu, Yutong and Zhang, Fan},
+  year = {2026},
+  note = {Manuscript submitted to ICASSP 2027},
+  url = {https://github.com/YutongWu-Elton/KFAIR-Audio-Conflict-Analysis}
+}
+```
+
+## License and acknowledgments
+
+See [LICENSE_NOTICE.md](LICENSE_NOTICE.md) and [third-party provenance](MODEL.md). A repository-wide open-source license has not yet been granted; public availability does not override upstream or dataset terms.
+
+This work is supported by the National Natural Science Foundation of China (Grant No. 62372409).
+
+For reproducibility questions, open a GitHub issue with the experiment, environment, command, and error or discrepancy.
