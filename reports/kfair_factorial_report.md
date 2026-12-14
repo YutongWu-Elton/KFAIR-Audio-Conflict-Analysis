@@ -1,4 +1,4 @@
-# K-FAIR 核心析因实验：会议更新
+# K-FAIR 核心析因实验：实验结果
 
 ## 本轮完成内容
 
@@ -18,7 +18,7 @@
 | 预测第三类情绪 | 38.7% | [35.1%, 42.2%] |
 | 匹配单元准确率 | 44.8% | [40.1%, 49.5%] |
 
-![析因结果](kfair_factorial_results.svg)
+![析因结果](../results/figures/kfair_factorial_results.svg)
 
 ## 当前解释
 
@@ -55,4 +55,4 @@
 
 ## 与此前实验的关系
 
-此前 Full/No continuous/No discrete 是零化消融；本轮首次完成老师方案要求的 DA/CA、DA/CB、DB/CA、DB/CB 四组合，并显式计算 ME_C、ME_D 和交互效应。因此这才是 K-FAIR 核心方法的第一轮结果。
+此前 Full/No continuous/No discrete 是零化消融；本轮首次完成实验设计中的 DA/CA、DA/CB、DB/CA、DB/CB 四组合，并显式计算 ME_C、ME_D 和交互效应。因此这才是 K-FAIR 核心方法的第一轮结果。

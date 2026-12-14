@@ -180,7 +180,7 @@ Instruct 和 Base 使用同一提示，并将四类映射为单 token 候选 A/B
 | RAVDESS/E | 2.361 [1.844,2.870] | 0.035 [-0.050,0.119] | 0.153 [-0.008,0.313] | 42.5% | 18.8% | 38.7% | 44.8% |
 | TESS/U | 4.428 [4.317,4.537] | -0.014 [-0.035,0.009] | -0.026 [-0.065,0.013] | 67.6% | 10.8% | 21.6% | 66.1% |
 
-![Instruct E/U 结果](kfair_eu_results.svg)
+![Instruct E/U 结果](../results/figures/kfair_eu_results.svg)
 
 两组中 `ME_C` 均显著大于零，`ME_D` 接近零。连续流主导没有局限于公开 SER-SFT 已披露的 RAVDESS，在 TESS/U 上反而更强、更稳定。
 
@@ -192,7 +192,7 @@ RAVDESS 的平均结果并不代表每种情绪对都相同：
 - happy–sad：`ME_C=-1.305`，连续流跟随率 10.4%。
 - sad–angry：`ME_C` 也略为负。
 
-TESS 中 happy–angry、happy–sad、sad–angry 的连续流效应较强，而 neutral–angry 较弱。因而论文应使用“平均连续流主导且存在情绪对异质性”，不能写成“所有情绪都完全由连续流决定”。
+TESS 中 happy–angry、happy–sad、sad–angry 的连续流效应较强，而 neutral–angry 较弱。这些结果支持“平均连续流主导且存在情绪对异质性”，不能写成“所有情绪都完全由连续流决定”。
 
 ### 6.3 Base/Instruct × E/U 完整矩阵
 
@@ -201,7 +201,7 @@ TESS 中 happy–angry、happy–sad、sad–angry 的连续流效应较强，�
 | Base | -0.024 [-0.085,0.034] | -0.099 [-0.123,-0.073] | 27.1% | 25.2% |
 | Instruct | 2.361 [1.844,2.870] | 4.428 [4.317,4.537] | 44.8% | 66.1% |
 
-![模型与暴露组矩阵](kfair_model_exposure_matrix.svg)
+![模型与暴露组矩阵](../results/figures/kfair_model_exposure_matrix.svg)
 
 从 Base 到 Instruct，`ME_C` 在 RAVDESS/E 上增加约 2.385，在 TESS/U 上增加约 4.527。该模式与“后训练建立或强化连续声学流到情绪标签的任务读出”一致。
 
@@ -253,7 +253,7 @@ A/B 本身为同人、同文本、不同情绪。连续流交换几乎没有破�
 - 第 26 层为 0.616 [0.407,0.833]。
 - 最终归一化读出回到 -0.020 [-0.099,0.054]。
 
-![Base 与 Instruct 逐层结果](kfair_base_instruct_layers.svg)
+![Base 与 Instruct 逐层结果](../results/figures/kfair_base_instruct_layers.svg)
 
 最明显的 Base/Instruct 分化位于第 25–27 层。这说明 Base 并非完全不含连续声学情绪信息，而是没有像 Instruct 一样在主干末端将其组织并放大为当前任务可读的标签决策。
 
@@ -298,115 +298,14 @@ A/B 本身为同人、同文本、不同情绪。连续流交换几乎没有破�
 
 ---
 
-## 12. 老师七大步骤状态
-
-| 步骤 | 要求 | 状态 | 当前证据或缺口 |
-|---:|---|---|---|
-| 1 | 分离 Kimi 原生离散与连续流 | **已完成** | 已在原生融合点实现控制与跨样本换流 |
-| 2 | 真实同人、同文本、异情绪配对 | **已完成主体** | RAVDESS 与 TESS 完成；ESD 尚缺 |
-| 3 | `DA/CA、DA/CB、DB/CA、DB/CB` 真实 2×2 | **已完成** | 四个模型×数据组合均已完成 |
-| 4 | 计算 ME_C、ME_D 与交互 | **已完成** | 含聚类 CI 与分情绪对结果 |
-| 5 | 逐层信息路径追踪 | **部分完成** | Base/Instruct logit lens 完成；真正 activation patching 未完成 |
-| 6 | Base/Instruct 与 E/U/P 暴露比较 | **部分完成** | Base/Instruct×E/U 已补齐；P 时间外组未完成 |
-| 7 | 在定位后的仲裁层进行局部修复 | **未完成** | 尚未训练 adapter/LoRA/门控，也未做修复后 SER/ASR 评测 |
-
-如果仅看 K-FAIR 核心诊断，当前约完成 75%；如果按完整机制论文与方法贡献计算，当前约完成 45%。
-
----
-
-## 13. 剩余工作与优先级
-
-### 优先级 1：第 24–27 层 activation patching
-
-目标：确认这些层不仅与连续流效应相关，而且对冲突决策具有因果作用。
-
-建议先在 RAVDESS 96 个核心对上完成：
-
-- patch 第 24、25、26、27 层输入或输出状态；
-- AA/BB 匹配状态向 AB/BA 冲突单元回补；
-- 正向、反向、错误层、随机位置及无 patch 对照；
-- 只 patch 音频相关 token 与 patch 全序列的比较；
-- 报告 logit rescue、预测翻转、SER 与 ASR。
-
-预计 2.5–3.5 小时，GPU 有效计算约 20–45 分钟。
-
-### 优先级 2：P 时间外组
-
-目标：补齐 E/U/P 暴露分析，降低预训练污染质疑。
-
-候选包括 EMIS 或其他在 Kimi 初始权重发布后构造的受控冲突集。需要完成数据可用性、标签和任务格式审计后再运行。
-
-预计 2–6 小时，主要不确定性在数据获取和标签清理，而非 GPU。
-
-### 优先级 3：held-out-actor 局部修复
-
-只有 activation patching 确认高层因果位置后再启动：
-
-- 冻结 Kimi 主干；
-- 仅在第 24–27 层加入低秩 residual adapter、branch-aware LoRA 或训练自由 residual correction；
-- 演员级训练/验证/测试拆分；
-- 联合 `L_SER + λ1 L_pair + λ2 L_preserve`；
-- 对比简单校准、Gate-only、普通参数匹配 adapter/LoRA。
-
-第一版原型预计 3–6 小时；可靠的多种子结果需要更长时间。
-
-### 优先级 4：跨语料与强基线
-
-仍需补充：
-
-- ESD 第三套真实平行语音；
-- CREMA-D、MELD、SAVEE 等跨语料测试；
-- transcript-only；
-- emotion2vec；
-- WavLM/Whisper frozen probe；
-- Base frozen linear probe；
-- 普通 adapter/LoRA 与参数匹配基线；
-- Average/Worst-Corpus Macro-F1、UA、WA、每类 recall、混淆矩阵。
-
-### 优先级 5：投稿级复现与写作
-
-- 固定模型 revision、权重 hash、代码 commit 和补丁 hash；
-- 三随机种子；
-- 训练超参数和演员拆分公开；
-- 方法图、主结果表、消融表和误差分析；
-- 投稿前重新查重并收紧创新表述。
-
----
-
-## 14. 下一次会议可直接使用的汇报版本
-
-### 30 秒版本
-
-我们已经完成 Kimi-Audio 原生离散与连续流的真实 2×2 析因干预。RAVDESS/E 与 TESS/U 上，Instruct 的连续流主效应分别为 2.36 和 4.43，离散流效应接近零；反事实换流几乎不改变 ASR 内容。Base/Instruct 对照显示，Base 最终层没有稳定的四分类连续流效应，而 Instruct 在第 25–27 层对连续声学情绪证据发生强烈放大。下一步将通过高层 activation patching 判断该位置是否具有真正的因果仲裁作用，然后再做局部修复。
-
-### 当前贡献
-
-- 原生双流而非外挂双编码器；
-- 真实同人同文本异情绪对；
-- 完整 2×2 析因效应而非仅零化消融；
-- Base/Instruct × E/U 对称矩阵；
-- ASR 内容保持与 OOD 控制；
-- 将后训练相关分化定位到第 25–27 层。
-
-### 主动说明的限制
-
-- P 组尚缺；
-- tracing 还是 logit lens，不是 activation patching；
-- Base 不是可直接使用的指令模型；
-- TESS/U 不等于保证未见；
-- 尚未完成局部修复和跨语料性能提升。
-
----
-
 ## 15. 主要产物索引
 
 ### 综合报告与图
 
-- `KFAIR_中文阶段总报告.md`：本报告。
+- `factorial_and_tracing_report_zh.md`：本报告。
 - `kfair_eu_comparison_report.md`：Instruct 的 E/U 双组报告。
 - `kfair_base_instruct_comparison.md`：Base/Instruct 与逐层定位报告。
 - `kfair_base_tess_report.md`：Base×TESS/U 补充报告。
-- `kfair_meeting_talking_points.md`：会议口头提纲。
 - `kfair_eu_results.svg`：Instruct E/U 对照图。
 - `kfair_model_exposure_matrix.svg`：模型×暴露组矩阵图。
 - `kfair_base_instruct_layers.svg`：Base/Instruct 逐层曲线。

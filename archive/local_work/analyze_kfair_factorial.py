@@ -94,7 +94,7 @@ report=f"""# K-FAIR 核心析因实验：会议更新
 
 ## 与此前实验的关系
 
-此前 Full/No continuous/No discrete 是零化消融；本轮首次完成老师方案要求的 DA/CA、DA/CB、DB/CA、DB/CB 四组合，并显式计算 ME_C、ME_D 和交互效应。因此这才是 K-FAIR 核心方法的第一轮结果。
+此前 Full/No continuous/No discrete 是零化消融；本轮首次完成实验设计中的 DA/CA、DA/CB、DB/CA、DB/CB 四组合，并显式计算 ME_C、ME_D 和交互效应。因此这才是 K-FAIR 核心方法的第一轮结果。
 """
 (OUT/"kfair_factorial_report.md").write_text(report,encoding="utf-8")
 print(stats.to_string(index=False));print(pair_stats.to_string(index=False))

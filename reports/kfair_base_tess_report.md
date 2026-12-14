@@ -25,7 +25,7 @@ Base 的匹配准确率与四分类机会水平几乎相同，因此其小幅负
 | Base | -0.024 [-0.085,0.034] | -0.099 [-0.123,-0.073] | 27.1% | 25.2% |
 | Instruct | 2.361 [1.844,2.870] | 4.428 [4.317,4.537] | 44.8% | 66.1% |
 
-![模型与暴露组对照](kfair_model_exposure_matrix.svg)
+![模型与暴露组对照](../results/figures/kfair_model_exposure_matrix.svg)
 
 从 Base 到 Instruct，ME_C 在 RAVDESS/E 上增加约 2.385，在 TESS/U 上增加约 4.527。连续流主导不仅没有局限于公开 SER-SFT 已披露的 RAVDESS，反而在 TESS/U 上更强。
 
@@ -37,5 +37,5 @@ Base 的匹配准确率与四分类机会水平几乎相同，因此其小幅负
 
 ## 状态更新
 
-老师路线中的 Base/Instruct × E/U 对称对照现已完成。第六步仍缺 P 时间外组；第五步仍缺真正的高层 activation patching。
+原始实验计划中的 Base/Instruct × E/U 对称对照现已完成。第六步仍缺 P 时间外组；第五步仍缺真正的高层 activation patching。
 

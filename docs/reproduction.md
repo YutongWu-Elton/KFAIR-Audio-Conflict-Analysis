@@ -26,7 +26,7 @@ source .venv/bin/activate
 python -m pip install -r environment/requirements.txt
 ```
 
-Qwen runners use Qwen2.5-Omni-specific Transformers classes. Inspect the detailed [high-priority experiment report](../reports/HIGH_PRIORITY_DETAILED_REPORT_ZH.md) for the original model-specific setup before running them. The documentation refresh was validated without a GPU; full training was not rerun.
+Qwen runners use Qwen2.5-Omni-specific Transformers classes. Inspect the detailed [high-priority experiment report](../reports/cross_validation_and_qwen_details_zh.md) for the original model-specific setup before running them. The documentation refresh was validated without a GPU; full training was not rerun.
 
 ## 3. Data and runtime layout
 

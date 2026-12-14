@@ -1,8 +1,8 @@
 # Claims and evidence map
 
-Use this file to verify potential paper statements. Paths below refer to the reorganized repository.
+Experimental findings, corresponding evidence and interpretation limits. Paths refer to the published repository.
 
-| Potential claim | Main evidence | Raw evidence | Important qualification |
+| Finding | Main evidence | Raw evidence | Important qualification |
 |---|---|---|---|
 | Continuous acoustic input has a larger average effect than the discrete stream on the controlled emotion readout | `results/statistics/kfair_factorial_effects.csv`, `tess_factorial_effects.csv` | `results/raw_predictions/kfair_factorial_predictions.jsonl`, `tess_factorial_predictions.jsonl` | “Discrete” and “continuous” are semantic-dominant/acoustic-rich, not pure factors |
 | The strong task-readable late-layer effect is associated with instruction tuning | `results/statistics/kfair_base_factorial_statistics.csv`, layer-trace statistics | Base/Instruct prediction and layer-trace JSONL files | Fixed readout may underrepresent Base capabilities |

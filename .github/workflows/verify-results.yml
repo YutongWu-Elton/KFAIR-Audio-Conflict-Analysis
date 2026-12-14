@@ -15,3 +15,5 @@ jobs:
           python-version: "3.10"
       - name: Recompute Table 2 from saved predictions
         run: python scripts/reproduce_table2.py --check
+      - name: Verify file inventory and documentation links
+        run: python scripts/check_repository.py

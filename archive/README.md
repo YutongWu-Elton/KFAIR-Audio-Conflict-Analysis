@@ -1,5 +1,7 @@
-# Development archive
+# Earlier experimental artifacts
 
-Preserved experimental records, earlier scripts, an evidence map, and the research timeline. These are retained for traceability and are not the primary reproduction interface.
+This directory contains unique earlier scripts, pilot outputs, dataset metadata and the experiment timeline. Byte-identical copies of published runners have been removed.
 
-Use the root [README](../README.md) and [paper results index](../docs/paper_results.md) for current paper-facing documentation. Original pre-reorganization content is also preserved by the `research-snapshot-2026-09` Git tag.
+The [evidence map](CLAIMS_AND_EVIDENCE.md) records the scope and limitations of findings. The [timeline](TIMELINE.md) describes the progression of experiments. Main evaluation entry points are listed in the [paper results index](../docs/paper_results.md).
+
+The original repository snapshot remains available through Git history and the `research-snapshot-2026-09` tag.

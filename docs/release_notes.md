@@ -1,22 +1,21 @@
-# Paper repository refresh
+# Repository maintenance
 
-This release reorganizes presentation and adds reproducibility tooling without changing historical experimental results.
+## Paper companion layout
 
-- English paper-oriented README with final six-fold results.
-- Citation metadata and explicit submitted-manuscript status.
-- Table/figure-to-artifact index and documented dataset/split distinctions.
-- Separate CPU verification and historical GPU workflow instructions.
-- Portable standard-library Table 2 recomputation from saved predictions.
-- Automatic Table 2 verification workflow.
-- Checkpoint and source-provenance guides.
-- Consolidated the experimental timeline and evidence map in the archive.
-- Original snapshot retained at tag `research-snapshot-2026-09`.
+The repository provides a paper overview, citation metadata, experiment entry points, data/model provenance, learned repair checkpoints and machine-readable results. Technical reports retain detailed methods and intermediate findings.
 
-## Checks performed on the server
+## December 2026 cleanup
 
-- Recomputed all saved Table 2 aggregate fields from 11,520 prediction records.
-- Verified fold membership, cell counts, seed coverage and duplicate identifiers.
-- Verified local links in the new active documentation.
-- Confirmed original experimental code, manifests, environment specifications, predictions and statistics were unchanged.
+- Removed internal presentation outlines and redundant archived script copies.
+- Renamed technical reports by experimental subject and replaced duplicated report embeddings with links.
+- Removed writing-oriented instructions while retaining experimental interpretations and limitations.
+- Separated upstream documentation from the project source guide and retained upstream attribution.
+- Repaired report figure links and refreshed the tracked-file inventory and checksums.
+- Added a repository integrity check alongside saved-result recomputation.
+- Kept original materials in server-side backups and Git history.
 
-GPU training and inference were not rerun during this documentation release. The GitHub Actions workflow runs the portable check on future pushes; its remote execution status must be checked separately.
+Valid experimental predictions, statistics, learned checkpoints, data manifests and environment records are preserved. Two failed API/message-format trial outputs were removed from the published result set.
+
+## Verification scope
+
+CPU checks cover repository links and file integrity, and recompute Table 2 from 11,520 saved predictions. GPU training and inference were not rerun for this repository cleanup. Historical GPU runners still require the runtime paths and model-specific environments documented in the reproduction guide.

@@ -1,579 +1,597 @@
-.gitignore	295 bytes
-CLAIMS_AND_EVIDENCE.md	5646 bytes
-CLAUDE.md	3134 bytes
-DATA.md	1655 bytes
-LICENSE_NOTICE.md	720 bytes
-LIMITATIONS.md	1757 bytes
-MODEL.md	985 bytes
-PAPER_DRAFTING_BRIEF.md	3307 bytes
-PROJECT_INDEX.md	2863 bytes
-README.md	2972 bytes
-REPRODUCE.md	1940 bytes
-TIMELINE.md	2350 bytes
-archive/local_work/activation_patch_smoke.jsonl	59456 bytes
-archive/local_work/analyze_activation_patching.py	1411 bytes
-archive/local_work/analyze_base_factorial.py	1612 bytes
-archive/local_work/analyze_decision_token_patching.py	1702 bytes
-archive/local_work/analyze_kfair_factorial.py	6733 bytes
-archive/local_work/analyze_layer_trace.py	827 bytes
-archive/local_work/analyze_stage2.py	10680 bytes
-archive/local_work/analyze_stage3_statistics.py	2401 bytes
-archive/local_work/analyze_tess_factorial.py	2531 bytes
-archive/local_work/build_emis_subset.py	4375 bytes
-archive/local_work/emis_aligned48_manifest.jsonl	8968 bytes
-archive/local_work/emis_balanced144_manifest.jsonl	26904 bytes
-archive/local_work/emis_meta.json	7309 bytes
-archive/local_work/kfair-branches.patch	2588 bytes
-archive/local_work/lazy-detokenizer.patch	866 bytes
-archive/local_work/make_stage1_report.py	6159 bytes
-archive/local_work/parallel_resume_flash.sh	1578 bytes
-archive/local_work/run_activation_patching.py	9674 bytes
-archive/local_work/run_adapter_asr_check.py	3322 bytes
-archive/local_work/run_adapter_emis_zeroshot.py	5293 bytes
-archive/local_work/run_adapter_sweep.py	8476 bytes
-archive/local_work/run_decision_token_patching.py	4680 bytes
-archive/local_work/run_efficiency_benchmark.py	4855 bytes
-archive/local_work/run_emis_temporal_holdout.py	5559 bytes
-archive/local_work/run_heldout_actor_adapter.py	8791 bytes
-archive/local_work/run_kfair_controls.py	4327 bytes
-archive/local_work/run_kfair_counterfactual_asr.py	4109 bytes
-archive/local_work/run_kfair_factorial.py	7296 bytes
-archive/local_work/run_kfair_layer_trace.py	4769 bytes
-archive/local_work/run_practical_baselines.py	8536 bytes
-archive/local_work/run_ravdess_asr.py	3285 bytes
-archive/local_work/run_ravdess_eval.py	5998 bytes
-archive/local_work/run_smoke.py	1072 bytes
-archive/local_work/run_stage3_asr_preservation.py	4288 bytes
-archive/local_work/run_stage3_noise_robustness.py	6313 bytes
-archive/local_work/run_stage3_tess_preservation.py	4598 bytes
-archive/local_work/run_tess_factorial.py	5290 bytes
-archive/local_work/split_binary.py	442 bytes
-archive/local_work/test_branches.py	1521 bytes
-archive/local_work/test_factorial_logits.py	2753 bytes
-archive/local_work/text_samples_EMIS.csv	4598 bytes
-checkpoints/actor_cv6/fold1_decision_adapter_layer25_seed20260903.pt	231856 bytes
-checkpoints/actor_cv6/fold1_decision_adapter_layer25_seed20260904.pt	231856 bytes
-checkpoints/actor_cv6/fold1_decision_adapter_layer25_seed20260905.pt	231856 bytes
-checkpoints/actor_cv6/fold1_full_sequence_adapter_layer22_seed20260903.pt	231886 bytes
-checkpoints/actor_cv6/fold1_full_sequence_adapter_layer22_seed20260904.pt	231886 bytes
-checkpoints/actor_cv6/fold1_full_sequence_adapter_layer22_seed20260905.pt	231886 bytes
-checkpoints/actor_cv6/fold1_ordinary_lora_layer22_seed20260903.pt	231838 bytes
-checkpoints/actor_cv6/fold1_ordinary_lora_layer22_seed20260904.pt	231838 bytes
-checkpoints/actor_cv6/fold1_ordinary_lora_layer22_seed20260905.pt	231838 bytes
-checkpoints/actor_cv6/fold2_decision_adapter_layer25_seed20260903.pt	231856 bytes
-checkpoints/actor_cv6/fold2_decision_adapter_layer25_seed20260904.pt	231856 bytes
-checkpoints/actor_cv6/fold2_decision_adapter_layer25_seed20260905.pt	231856 bytes
-checkpoints/actor_cv6/fold2_full_sequence_adapter_layer22_seed20260903.pt	231886 bytes
-checkpoints/actor_cv6/fold2_full_sequence_adapter_layer22_seed20260904.pt	231886 bytes
-checkpoints/actor_cv6/fold2_full_sequence_adapter_layer22_seed20260905.pt	231886 bytes
-checkpoints/actor_cv6/fold2_ordinary_lora_layer22_seed20260903.pt	231838 bytes
-checkpoints/actor_cv6/fold2_ordinary_lora_layer22_seed20260904.pt	231838 bytes
-checkpoints/actor_cv6/fold2_ordinary_lora_layer22_seed20260905.pt	231838 bytes
-checkpoints/actor_cv6/fold3_decision_adapter_layer25_seed20260903.pt	231856 bytes
-checkpoints/actor_cv6/fold3_decision_adapter_layer25_seed20260904.pt	231856 bytes
-checkpoints/actor_cv6/fold3_decision_adapter_layer25_seed20260905.pt	231856 bytes
-checkpoints/actor_cv6/fold3_full_sequence_adapter_layer22_seed20260903.pt	231886 bytes
-checkpoints/actor_cv6/fold3_full_sequence_adapter_layer22_seed20260904.pt	231886 bytes
-checkpoints/actor_cv6/fold3_full_sequence_adapter_layer22_seed20260905.pt	231886 bytes
-checkpoints/actor_cv6/fold3_ordinary_lora_layer22_seed20260903.pt	231838 bytes
-checkpoints/actor_cv6/fold3_ordinary_lora_layer22_seed20260904.pt	231838 bytes
-checkpoints/actor_cv6/fold3_ordinary_lora_layer22_seed20260905.pt	231838 bytes
-checkpoints/actor_cv6/fold4_decision_adapter_layer25_seed20260903.pt	231856 bytes
-checkpoints/actor_cv6/fold4_decision_adapter_layer25_seed20260904.pt	231856 bytes
-checkpoints/actor_cv6/fold4_decision_adapter_layer25_seed20260905.pt	231856 bytes
-checkpoints/actor_cv6/fold4_full_sequence_adapter_layer22_seed20260903.pt	231886 bytes
-checkpoints/actor_cv6/fold4_full_sequence_adapter_layer22_seed20260904.pt	231886 bytes
-checkpoints/actor_cv6/fold4_full_sequence_adapter_layer22_seed20260905.pt	231886 bytes
-checkpoints/actor_cv6/fold4_ordinary_lora_layer22_seed20260903.pt	231838 bytes
-checkpoints/actor_cv6/fold4_ordinary_lora_layer22_seed20260904.pt	231838 bytes
-checkpoints/actor_cv6/fold4_ordinary_lora_layer22_seed20260905.pt	231838 bytes
-checkpoints/actor_cv6/fold5_decision_adapter_layer25_seed20260903.pt	231856 bytes
-checkpoints/actor_cv6/fold5_decision_adapter_layer25_seed20260904.pt	231856 bytes
-checkpoints/actor_cv6/fold5_decision_adapter_layer25_seed20260905.pt	231856 bytes
-checkpoints/actor_cv6/fold5_full_sequence_adapter_layer22_seed20260903.pt	231886 bytes
-checkpoints/actor_cv6/fold5_full_sequence_adapter_layer22_seed20260904.pt	231886 bytes
-checkpoints/actor_cv6/fold5_full_sequence_adapter_layer22_seed20260905.pt	231886 bytes
-checkpoints/actor_cv6/fold5_ordinary_lora_layer22_seed20260903.pt	231838 bytes
-checkpoints/actor_cv6/fold5_ordinary_lora_layer22_seed20260904.pt	231838 bytes
-checkpoints/actor_cv6/fold5_ordinary_lora_layer22_seed20260905.pt	231838 bytes
-checkpoints/actor_cv6/fold6_decision_adapter_layer25_seed20260903.pt	231856 bytes
-checkpoints/actor_cv6/fold6_decision_adapter_layer25_seed20260904.pt	231856 bytes
-checkpoints/actor_cv6/fold6_decision_adapter_layer25_seed20260905.pt	231856 bytes
-checkpoints/actor_cv6/fold6_full_sequence_adapter_layer22_seed20260903.pt	231886 bytes
-checkpoints/actor_cv6/fold6_full_sequence_adapter_layer22_seed20260904.pt	231886 bytes
-checkpoints/actor_cv6/fold6_full_sequence_adapter_layer22_seed20260905.pt	231886 bytes
-checkpoints/actor_cv6/fold6_ordinary_lora_layer22_seed20260903.pt	231838 bytes
-checkpoints/actor_cv6/fold6_ordinary_lora_layer22_seed20260904.pt	231838 bytes
-checkpoints/actor_cv6/fold6_ordinary_lora_layer22_seed20260905.pt	231838 bytes
-checkpoints/adapter_sweep_layer12.pt	231468 bytes
-checkpoints/adapter_sweep_layer18.pt	231468 bytes
-checkpoints/adapter_sweep_layer22.pt	231468 bytes
-checkpoints/adapter_sweep_layer22_full_sequence.pt	231680 bytes
-checkpoints/adapter_sweep_layer22_no_pair.pt	231644 bytes
-checkpoints/adapter_sweep_layer22_no_preserve.pt	231668 bytes
-checkpoints/adapter_sweep_layer22_seed04.pt	231638 bytes
-checkpoints/adapter_sweep_layer22_seed05.pt	231638 bytes
-checkpoints/adapter_sweep_layer25.pt	231468 bytes
-checkpoints/adapter_sweep_layer27.pt	231468 bytes
-checkpoints/adapter_sweep_random_layer5.pt	231632 bytes
-checkpoints/heldout_actor_adapter_layer22_rank8.pt	231424 bytes
-checkpoints/ordinary_lora_layer22_rank8.pt	231824 bytes
-checkpoints/qwen_adapter/qwen_decision_adapter_layer25_rank8_seed20260903.pt	231566 bytes
-checkpoints/qwen_adapter/qwen_decision_adapter_layer25_rank8_seed20260904.pt	231566 bytes
-checkpoints/qwen_adapter/qwen_decision_adapter_layer25_rank8_seed20260905.pt	231566 bytes
-code/.gitignore	3249 bytes
-code/.gitmodules	158 bytes
-code/Dockerfile	614 bytes
-code/README.md	21856 bytes
-code/analyze_activation_patching.py	1411 bytes
-code/analyze_actor_cv6.py	4970 bytes
-code/analyze_base_factorial.py	1612 bytes
-code/analyze_decision_token_patching.py	1702 bytes
-code/analyze_layer_trace.py	827 bytes
-code/analyze_qwen_replication.py	6462 bytes
-code/analyze_stage3_statistics.py	2401 bytes
-code/analyze_tess_factorial.py	2531 bytes
-code/assets/kimia_framework.png	598697 bytes
-code/assets/kimia_logo.png	284013 bytes
-code/assets/kimia_radar_chart.png	2385153 bytes
-code/assets/kimia_report.pdf	2433108 bytes
-code/finetune.py	6764 bytes
-code/finetune_codes/README.md	2856 bytes
-code/finetune_codes/__init__.py	0 bytes
-code/finetune_codes/check_sft_infer.py	843 bytes
-code/finetune_codes/configuration_moonshot_kimia.py	2483 bytes
-code/finetune_codes/datasets.py	9051 bytes
-code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0001.flac	243896 bytes
-code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0002.flac	218859 bytes
-code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0004.flac	261148 bytes
-code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0005.flac	272295 bytes
-code/finetune_codes/demo_data/audio_understanding/data.jsonl	2201 bytes
-code/finetune_codes/demo_data/audio_understanding/prepare_librispeech_asrtask.py	6000 bytes
-code/finetune_codes/ds_config_zero2.json	1227 bytes
-code/finetune_codes/ds_config_zero3.json	1497 bytes
-code/finetune_codes/extract_semantic_codes.py	1665 bytes
-code/finetune_codes/finetune_ds.sh	3112 bytes
-code/finetune_codes/model.py	5958 bytes
-code/finetune_codes/modeling_kimia.py	35315 bytes
-code/finetune_codes/utils.py	0 bytes
-code/infer.py	3344 bytes
-code/kimia_infer/__init__.py	0 bytes
-code/kimia_infer/api/__init__.py	0 bytes
-code/kimia_infer/api/kimia.py	12705 bytes
-code/kimia_infer/api/prompt_manager.py	9339 bytes
-code/kimia_infer/models/__init__.py	0 bytes
-code/kimia_infer/models/detokenizer/__init__.py	13849 bytes
-code/kimia_infer/models/detokenizer/bigvgan_wrapper.py	3247 bytes
-code/kimia_infer/models/detokenizer/flow_matching/dit_block.py	9514 bytes
-code/kimia_infer/models/detokenizer/flow_matching/model.py	12883 bytes
-code/kimia_infer/models/detokenizer/flow_matching/ode_wrapper.py	9052 bytes
-code/kimia_infer/models/detokenizer/flow_matching/scheduler.py	2679 bytes
-code/kimia_infer/models/detokenizer/semantic_fm_prefix_streaming.py	13290 bytes
-code/kimia_infer/models/detokenizer/vocoder/activations.py	4407 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/__init__.py	0 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/__init__.py	0 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/activation1d.py	2510 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/anti_alias_activation.cpp	977 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/anti_alias_activation_cuda.cu	10328 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/compat.h	893 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/load.py	2594 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/type_shim.h	5838 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/__init__.py	200 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/act.py	825 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/filter.py	3401 bytes
-code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/resample.py	1831 bytes
-code/kimia_infer/models/detokenizer/vocoder/bigvgan.py	17251 bytes
-code/kimia_infer/models/detokenizer/vocoder/utils.py	3359 bytes
-code/kimia_infer/models/tokenizer/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/.gitignore	30 bytes
-code/kimia_infer/models/tokenizer/glm4/.gitmodules	119 bytes
-code/kimia_infer/models/tokenizer/glm4/LICENSE	11363 bytes
-code/kimia_infer/models/tokenizer/glm4/README.md	7739 bytes
-code/kimia_infer/models/tokenizer/glm4/README_en.md	6618 bytes
-code/kimia_infer/models/tokenizer/glm4/audio_process.py	3164 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/bin/inference.py	5386 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/bin/train.py	5396 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/cosyvoice.py	4204 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/frontend.py	8997 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/model.py	6636 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/dataset/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/dataset/dataset.py	5225 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/dataset/processor.py	37019 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/decoder.py	8878 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow.py	6036 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow_gradtts.py	5995 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow_matching.py	5943 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow_matching_dit.py	7551 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/length_regulator.py	1841 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/adp.py	55514 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/blocks.py	11526 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/dit.py	16243 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/dit_v2.py	12471 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/sampling.py	9445 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/stable_diffusion.py	4120 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/stable_diffusion_test.py	3840 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/transformer.py	26682 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/transformer_use_mask.py	27591 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/hifigan/f0_predictor.py	1976 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/hifigan/generator.py	15010 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/llm/llm.py	9184 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/activation.py	3089 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/attention.py	27334 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/convolution.py	5230 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/decoder.py	16591 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/decoder_layer.py	4807 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/embedding.py	11316 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/encoder.py	25175 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/encoder_layer.py	9595 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/label_smoothing_loss.py	3459 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/positionwise_feed_forward.py	4219 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/subsampling.py	12666 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/block_mask_util.py	1017 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/class_utils.py	2729 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/common.py	3414 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/executor.py	6209 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/file_utils.py	1839 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/frontend_utils.py	4042 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/mask.py	8351 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/scheduler.py	24940 bytes
-code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/train_utils.py	11867 bytes
-code/kimia_infer/models/tokenizer/glm4/flow_inference.py	6500 bytes
-code/kimia_infer/models/tokenizer/glm4/model_server.py	4552 bytes
-code/kimia_infer/models/tokenizer/glm4/requirements.txt	737 bytes
-code/kimia_infer/models/tokenizer/glm4/resources/architecture.jpeg	143170 bytes
-code/kimia_infer/models/tokenizer/glm4/resources/web_demo.png	143112 bytes
-code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/configuration_whisper.py	1725 bytes
-code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/generation_whisper.py	94054 bytes
-code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/modeling_whisper.py	126930 bytes
-code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/utils.py	3769 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.env.example	346 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/PULL_REQUEST_TEMPLATE.md	803 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/codecov.yml	377 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/dependabot.yml	731 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/release-drafter.yml	784 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.gitignore	2248 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.pre-commit-config.yaml	1516 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.project-root	81 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.pylintrc	16268 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/LICENSE	1069 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/MANIFEST.in	352 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/Makefile	1155 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/README.md	8664 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/__init__.py	81 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/default.yaml	97 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/model_checkpoint.yaml	1201 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/model_summary.yaml	252 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/none.yaml	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/rich_progress_bar.yaml	172 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/data/hi-fi_en-US_female.yaml	472 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/data/ljspeech.yaml	520 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/data/vctk.yaml	385 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/default.yaml	903 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/fdr.yaml	120 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/limit.yaml	218 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/overfit.yaml	204 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/profiler.yaml	225 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/eval.yaml	335 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/hifi_dataset_piper_phonemizer.yaml	423 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/ljspeech.yaml	332 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/ljspeech_min_memory.yaml	361 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/multispeaker.yaml	336 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/extras/default.yaml	232 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/hparams_search/mnist_optuna.yaml	1818 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/hydra/default.yaml	608 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/local/.gitkeep	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/aim.yaml	1267 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/csv.yaml	157 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/many_loggers.yaml	118 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/mlflow.yaml	339 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/tensorboard.yaml	258 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/wandb.yaml	522 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/cfm/default.yaml	40 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/decoder/default.yaml	119 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/encoder/default.yaml	417 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/matcha.yaml	328 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/optimizer/adam.yaml	70 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/paths/default.yaml	632 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/train.yaml	1557 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/cpu.yaml	51 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/ddp.yaml	104 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/ddp_sim.yaml	115 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/default.yaml	439 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/gpu.yaml	51 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/mps.yaml	51 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/VERSION	8 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/app.py	13992 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/cli.py	15519 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/data/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/data/components/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/data/text_mel_datamodule.py	7555 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/LICENSE	1068 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/README.md	5570 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/config.py	779 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/denoiser.py	2644 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/env.py	429 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/meldataset.py	6786 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/models.py	11668 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/xutils.py	1396 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/baselightningmodule.py	7003 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/decoder.py	14459 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/flow_matching.py	4657 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/text_encoder.py	14845 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/transformer.py	13237 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/matcha_tts.py	10059 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/onnx/__init__.py	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/onnx/export.py	5386 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/onnx/infer.py	6293 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/__init__.py	1696 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/cleaners.py	3560 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/numbers.py	2249 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/symbols.py	635 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/train.py	4613 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/__init__.py	326 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/audio.py	2282 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/generate_data_statistics.py	3269 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/instantiators.py	1828 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/logging_utils.py	1711 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/model.py	2935 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/monotonic_align/__init__.py	646 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/monotonic_align/core.pyx	1236 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/monotonic_align/setup.py	207 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/pylogger.py	720 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/rich_utils.py	3279 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/utils.py	7159 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/notebooks/.gitkeep	0 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/pyproject.toml	982 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/requirements.txt	904 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/scripts/schedule.sh	207 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/setup.py	1530 bytes
-code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/synthesis.ipynb	590091 bytes
-code/kimia_infer/models/tokenizer/glm4/web_demo.py	10792 bytes
-code/kimia_infer/models/tokenizer/glm4_tokenizer.py	1250 bytes
-code/kimia_infer/models/tokenizer/glm4_utils.py	4121 bytes
-code/kimia_infer/models/tokenizer/whisper_Lv3/mel_filters.npz	4271 bytes
-code/kimia_infer/models/tokenizer/whisper_Lv3/modeling_whisper.py	71330 bytes
-code/kimia_infer/models/tokenizer/whisper_Lv3/whisper.py	7701 bytes
-code/kimia_infer/utils/__init__.py	0 bytes
-code/kimia_infer/utils/data.py	3835 bytes
-code/kimia_infer/utils/sampler.py	6442 bytes
-code/kimia_infer/utils/special_tokens.py	1481 bytes
-code/pyproject.toml	874 bytes
-code/requirements.txt	438 bytes
-code/run_actor_cv6.py	16969 bytes
-code/run_adapter_asr_check.py	3322 bytes
-code/run_adapter_emis_zeroshot.py	5293 bytes
-code/run_adapter_sweep.py	8476 bytes
-code/run_decision_token_patching.py	4680 bytes
-code/run_efficiency_benchmark.py	4855 bytes
-code/run_emis_temporal_holdout.py	5559 bytes
-code/run_heldout_actor_adapter.py	8791 bytes
-code/run_high_priority_pipeline.py	3057 bytes
-code/run_practical_baselines.py	8536 bytes
-code/run_qwen_adapter_replication.py	10369 bytes
-code/run_qwen_behavioral_replication.py	10526 bytes
-code/run_stage3_asr_preservation.py	4288 bytes
-code/run_stage3_noise_robustness.py	6313 bytes
-code/run_stage3_tess_preservation.py	4598 bytes
-code/test_audios/asr_example.wav	332204 bytes
-code/test_audios/multiturn/case1/multiturn_a1.txt	126 bytes
-code/test_audios/multiturn/case1/multiturn_a1.wav	476204 bytes
-code/test_audios/multiturn/case1/multiturn_q1.wav	103724 bytes
-code/test_audios/multiturn/case1/multiturn_q2.wav	144044 bytes
-code/test_audios/multiturn/case2/multiturn_a1.txt	63 bytes
-code/test_audios/multiturn/case2/multiturn_a1.wav	261164 bytes
-code/test_audios/multiturn/case2/multiturn_q1.wav	118146 bytes
-code/test_audios/multiturn/case2/multiturn_q2.wav	117164 bytes
-code/test_audios/qa_example.wav	118146 bytes
-environment/pip_freeze.txt	6301 bytes
-environment/pyproject.toml	874 bytes
-environment/requirements.txt	438 bytes
-manifests/emis_aligned48_manifest.jsonl	8968 bytes
-manifests/emis_balanced144_manifest.jsonl	26904 bytes
-manifests/kfair_base_pair_manifest.csv	66200 bytes
-manifests/kfair_pair_manifest.csv	66200 bytes
-manifests/ravdess_eval_manifest.csv	2132 bytes
-manifests/ravdess_expanded_manifest.csv	10172 bytes
-manifests/ravdess_statement2_manifest.csv	10172 bytes
-manifests/tess_base_factorial_manifest.csv	147717 bytes
-manifests/tess_base_pair_manifest.csv	193008 bytes
-manifests/tess_factorial_manifest.csv	147717 bytes
-manifests/tess_pair_manifest.csv	193008 bytes
-manifests/text_samples_EMIS.csv	4598 bytes
-provenance/CLASSIFIED_OUTPUT_BASENAMES.txt	4288 bytes
-provenance/LOCAL_CHANGES.patch	1224 bytes
-provenance/OMITTED_OPTIONAL_FILES.txt	187 bytes
-provenance/ORIGINAL_OUTPUT_FILES.txt	4204 bytes
-provenance/SERVER_CODE_STATUS.txt	614 bytes
-provenance/UPSTREAM_COMMIT.txt	41 bytes
-provenance/UPSTREAM_REMOTES.txt	119 bytes
-reports/KFAIR_中文阶段总报告.md	21420 bytes
-reports/KFAIR_本次工作总报告_三项优先工作与实践验证.md	21982 bytes
-reports/final_meeting_report.md	4526 bytes
-reports/kfair_base_instruct_comparison.md	2980 bytes
-reports/kfair_base_tess_report.md	2309 bytes
-reports/kfair_eu_comparison_report.md	3590 bytes
-reports/kfair_factorial_report.md	3453 bytes
-reports/kfair_layer_trace_report.md	1740 bytes
-reports/kfair_meeting_talking_points.md	3424 bytes
-reports/meeting_talking_points.md	2911 bytes
-reports/stage1_report.md	3548 bytes
-reports/stage2_meeting_report.md	4443 bytes
-reports/三项优先工作结果_2026-09-03.md	4612 bytes
-reports/实践导向第一二轮结果_2026-09-04.md	8862 bytes
-reports/实践导向第三轮结果_2026-09-04.md	6370 bytes
-reports/投稿前高优先级补实验结果_2026-09-16.md	8153 bytes
-reports/项目材料索引_服务器版.md	2086 bytes
-results/figures/final_main_results.svg	5160 bytes
-results/figures/kfair_base_instruct_layers.svg	2314 bytes
-results/figures/kfair_eu_results.svg	1939 bytes
-results/figures/kfair_factorial_results.svg	2896 bytes
-results/figures/kfair_layer_trace.svg	2127 bytes
-results/figures/kfair_model_exposure_matrix.svg	1948 bytes
-results/figures/stage1_branch_results.svg	4208 bytes
-results/figures/stage2_main_results.svg	5022 bytes
-results/logs/actor_cv6.log	117937 bytes
-results/logs/adapter_emis_zeroshot.log	2787 bytes
-results/logs/adapter_sweep.log	19717 bytes
-results/logs/decision_token_patching.log	1162 bytes
-results/logs/efficiency_benchmark.log	17900 bytes
-results/logs/emis_temporal_holdout.log	1597 bytes
-results/logs/heldout_actor_adapter.log	2443 bytes
-results/logs/heldout_actor_adapter_asr.log	19173 bytes
-results/logs/high_priority_pipeline.log	21861 bytes
-results/logs/high_priority_pipeline_resume.log	25918 bytes
-results/logs/practical_baselines.log	7292 bytes
-results/logs/stage3_asr_preservation.log	35562 bytes
-results/logs/stage3_noise_robustness.log	6401 bytes
-results/logs/stage3_tess_clean.log	5195 bytes
-results/raw_predictions/actor_cv6_baseline_predictions.jsonl	372289 bytes
-results/raw_predictions/actor_cv6_test_predictions.jsonl	3596751 bytes
-results/raw_predictions/adapter_emis_zeroshot_predictions.jsonl	207179 bytes
-results/raw_predictions/adapter_sweep_summary.jsonl	15890 bytes
-results/raw_predictions/adapter_sweep_test_predictions.jsonl	703550 bytes
-results/raw_predictions/emis_temporal_holdout_predictions.jsonl	417628 bytes
-results/raw_predictions/failed_api_predictions.jsonl	29146 bytes
-results/raw_predictions/failed_message_format_predictions.jsonl	25786 bytes
-results/raw_predictions/heldout_actor_adapter_asr.jsonl	10480 bytes
-results/raw_predictions/heldout_actor_adapter_predictions.jsonl	144122 bytes
-results/raw_predictions/kfair_activation_patching.jsonl	2872069 bytes
-results/raw_predictions/kfair_base_factorial_predictions.jsonl	689472 bytes
-results/raw_predictions/kfair_base_layer_trace.jsonl	4370011 bytes
-results/raw_predictions/kfair_controls.jsonl	338179 bytes
-results/raw_predictions/kfair_counterfactual_asr.jsonl	70009 bytes
-results/raw_predictions/kfair_decision_token_patching.jsonl	1167135 bytes
-results/raw_predictions/kfair_factorial_predictions.jsonl	697844 bytes
-results/raw_predictions/kfair_layer_trace.jsonl	4359509 bytes
-results/raw_predictions/qwen_adapter_predictions.jsonl	455328 bytes
-results/raw_predictions/qwen_behavioral_predictions.jsonl	233450 bytes
-results/raw_predictions/ravdess_asr_predictions.jsonl	143325 bytes
-results/raw_predictions/ravdess_branch_predictions.jsonl	22979 bytes
-results/raw_predictions/ravdess_choice_predictions.jsonl	22775 bytes
-results/raw_predictions/ravdess_expanded_predictions.jsonl	110345 bytes
-results/raw_predictions/ravdess_statement2_asr_predictions.jsonl	142179 bytes
-results/raw_predictions/ravdess_statement2_emotion_predictions.jsonl	110870 bytes
-results/raw_predictions/stage3_asr_preservation_predictions.jsonl	50687 bytes
-results/raw_predictions/stage3_noise_robustness_predictions.jsonl	821405 bytes
-results/raw_predictions/stage3_tess_clean_predictions.jsonl	250594 bytes
-results/raw_predictions/tess_base_factorial_predictions.jsonl	5065714 bytes
-results/raw_predictions/tess_factorial_predictions.jsonl	5134829 bytes
-results/statistics/actor_cv6_actor_metrics.csv	9902 bytes
-results/statistics/actor_cv6_aggregate.csv	2010 bytes
-results/statistics/actor_cv6_fold_seed_metrics.csv	7718 bytes
-results/statistics/actor_cv6_paired_effects.csv	2096 bytes
-results/statistics/actor_cv6_run_summary.jsonl	95169 bytes
-results/statistics/adapter_emis_zeroshot_statistics.csv	5927 bytes
-results/statistics/efficiency_benchmark.csv	531 bytes
-results/statistics/efficiency_benchmark.json	1004 bytes
-results/statistics/emis_temporal_holdout_statistics.csv	9791 bytes
-results/statistics/final_asr_statistics.csv	385 bytes
-results/statistics/final_emotion_statistics.csv	718 bytes
-results/statistics/final_per_emotion.csv	854 bytes
-results/statistics/heldout_actor_adapter_asr_summary.csv	62 bytes
-results/statistics/heldout_actor_adapter_summary.json	777 bytes
-results/statistics/high_priority_pipeline_state.json	117 bytes
-results/statistics/kfair_activation_patching_statistics.csv	11559 bytes
-results/statistics/kfair_base_factorial_effects.csv	25742 bytes
-results/statistics/kfair_base_factorial_statistics.csv	527 bytes
-results/statistics/kfair_base_factorial_summary.json	298 bytes
-results/statistics/kfair_base_layer_trace_effects.csv	316724 bytes
-results/statistics/kfair_base_layer_trace_statistics.csv	5989 bytes
-results/statistics/kfair_base_pair_manifest.csv	66200 bytes
-results/statistics/kfair_by_emotion_pair.csv	697 bytes
-results/statistics/kfair_controls_summary.csv	493 bytes
-results/statistics/kfair_counterfactual_asr_summary.csv	126 bytes
-results/statistics/kfair_decision_token_patching_statistics.csv	6087 bytes
-results/statistics/kfair_factorial_effects.csv	40737 bytes
-results/statistics/kfair_factorial_statistics.csv	489 bytes
-results/statistics/kfair_factorial_summary.json	281 bytes
-results/statistics/kfair_layer_trace_effects.csv	329966 bytes
-results/statistics/kfair_layer_trace_statistics.csv	6041 bytes
-results/statistics/kfair_pair_manifest.csv	66200 bytes
-results/statistics/practical_baselines_summary.json	3565 bytes
-results/statistics/practical_rounds_comparison.csv	585 bytes
-results/statistics/qwen_adapter_run_summary.jsonl	4833 bytes
-results/statistics/qwen_adapter_summary.json	7028 bytes
-results/statistics/qwen_behavioral_statistics.csv	4194 bytes
-results/statistics/qwen_behavioral_summary.json	670 bytes
-results/statistics/qwen_replication_analysis.json	6733 bytes
-results/statistics/qwen_replication_comparison.csv	1392 bytes
-results/statistics/qwen_replication_paired_effects.csv	1530 bytes
-results/statistics/ravdess_asr_summary.csv	302 bytes
-results/statistics/ravdess_branch_summary.csv	299 bytes
-results/statistics/ravdess_branch_summary.json	2130 bytes
-results/statistics/ravdess_choice_summary.csv	314 bytes
-results/statistics/ravdess_choice_summary.json	2145 bytes
-results/statistics/ravdess_eval_manifest.csv	2132 bytes
-results/statistics/ravdess_expanded_manifest.csv	10172 bytes
-results/statistics/ravdess_expanded_summary.csv	464 bytes
-results/statistics/ravdess_expanded_summary.json	2307 bytes
-results/statistics/ravdess_statement2_asr_summary.csv	416 bytes
-results/statistics/ravdess_statement2_emotion_summary.csv	460 bytes
-results/statistics/ravdess_statement2_emotion_summary.json	2306 bytes
-results/statistics/ravdess_statement2_manifest.csv	10172 bytes
-results/statistics/stage2_asr_statistics.csv	273 bytes
-results/statistics/stage2_emotion_statistics.csv	807 bytes
-results/statistics/stage2_per_emotion.csv	835 bytes
-results/statistics/stage3_asr_preservation_summary.csv	277 bytes
-results/statistics/stage3_noise_robustness_summary.csv	1268 bytes
-results/statistics/stage3_paired_statistics.csv	2318 bytes
-results/statistics/stage3_tess_clean_summary.csv	255 bytes
-results/statistics/tess_base_by_emotion_pair.csv	673 bytes
-results/statistics/tess_base_factorial_effects.csv	356368 bytes
-results/statistics/tess_base_factorial_manifest.csv	147717 bytes
-results/statistics/tess_base_factorial_statistics.csv	469 bytes
-results/statistics/tess_base_factorial_summary.json	257 bytes
-results/statistics/tess_base_pair_manifest.csv	193008 bytes
-results/statistics/tess_by_emotion_pair.csv	658 bytes
-results/statistics/tess_factorial_effects.csv	480031 bytes
-results/statistics/tess_factorial_manifest.csv	147717 bytes
-results/statistics/tess_factorial_statistics.csv	459 bytes
-results/statistics/tess_factorial_summary.json	267 bytes
-results/statistics/tess_pair_manifest.csv	193008 bytes
-root_scripts/analyze_tess_factorial.py	2453 bytes
-root_scripts/kfair-branches.patch	2588 bytes
-root_scripts/lazy-detokenizer.patch	866 bytes
-root_scripts/parallel_resume_flash.sh	1578 bytes
-root_scripts/run_activation_patching.py	9674 bytes
-root_scripts/run_kfair_controls.py	4327 bytes
-root_scripts/run_kfair_counterfactual_asr.py	4109 bytes
-root_scripts/run_kfair_factorial.py	7296 bytes
-root_scripts/run_kfair_layer_trace.py	4769 bytes
-root_scripts/run_ravdess_asr.py	3261 bytes
-root_scripts/run_ravdess_choice_eval.py	6114 bytes
-root_scripts/run_ravdess_eval.py	5954 bytes
-root_scripts/run_ravdess_expanded.py	5966 bytes
-root_scripts/run_smoke.py	1072 bytes
-root_scripts/run_statement2_asr.py	3285 bytes
-root_scripts/run_statement2_emotion.py	5998 bytes
-root_scripts/run_tess_factorial.py	5290 bytes
-root_scripts/test_branches.py	1521 bytes
-root_scripts/test_factorial_logits.py	2753 bytes
+path	bytes
+.github/ISSUE_TEMPLATE/reproducibility.md	470
+.github/workflows/verify-results.yml	502
+.gitignore	295
+CITATION.cff	781
+LICENSE_NOTICE.md	716
+MODEL.md	775
+README.md	6436
+archive/CLAIMS_AND_EVIDENCE.md	5871
+archive/README.md	575
+archive/TIMELINE.md	2350
+archive/local_work/activation_patch_smoke.jsonl	59456
+archive/local_work/analyze_kfair_factorial.py	6730
+archive/local_work/analyze_stage2.py	10680
+archive/local_work/build_emis_subset.py	4375
+archive/local_work/emis_aligned48_manifest.jsonl	8968
+archive/local_work/emis_balanced144_manifest.jsonl	26904
+archive/local_work/emis_meta.json	7309
+archive/local_work/kfair-branches.patch	2588
+archive/local_work/lazy-detokenizer.patch	866
+archive/local_work/make_stage1_report.py	6153
+archive/local_work/parallel_resume_flash.sh	1578
+archive/local_work/run_ravdess_asr.py	3285
+archive/local_work/run_ravdess_eval.py	5998
+archive/local_work/split_binary.py	442
+archive/local_work/text_samples_EMIS.csv	4598
+checkpoints/README.md	940
+checkpoints/actor_cv6/fold1_decision_adapter_layer25_seed20260903.pt	231856
+checkpoints/actor_cv6/fold1_decision_adapter_layer25_seed20260904.pt	231856
+checkpoints/actor_cv6/fold1_decision_adapter_layer25_seed20260905.pt	231856
+checkpoints/actor_cv6/fold1_full_sequence_adapter_layer22_seed20260903.pt	231886
+checkpoints/actor_cv6/fold1_full_sequence_adapter_layer22_seed20260904.pt	231886
+checkpoints/actor_cv6/fold1_full_sequence_adapter_layer22_seed20260905.pt	231886
+checkpoints/actor_cv6/fold1_ordinary_lora_layer22_seed20260903.pt	231838
+checkpoints/actor_cv6/fold1_ordinary_lora_layer22_seed20260904.pt	231838
+checkpoints/actor_cv6/fold1_ordinary_lora_layer22_seed20260905.pt	231838
+checkpoints/actor_cv6/fold2_decision_adapter_layer25_seed20260903.pt	231856
+checkpoints/actor_cv6/fold2_decision_adapter_layer25_seed20260904.pt	231856
+checkpoints/actor_cv6/fold2_decision_adapter_layer25_seed20260905.pt	231856
+checkpoints/actor_cv6/fold2_full_sequence_adapter_layer22_seed20260903.pt	231886
+checkpoints/actor_cv6/fold2_full_sequence_adapter_layer22_seed20260904.pt	231886
+checkpoints/actor_cv6/fold2_full_sequence_adapter_layer22_seed20260905.pt	231886
+checkpoints/actor_cv6/fold2_ordinary_lora_layer22_seed20260903.pt	231838
+checkpoints/actor_cv6/fold2_ordinary_lora_layer22_seed20260904.pt	231838
+checkpoints/actor_cv6/fold2_ordinary_lora_layer22_seed20260905.pt	231838
+checkpoints/actor_cv6/fold3_decision_adapter_layer25_seed20260903.pt	231856
+checkpoints/actor_cv6/fold3_decision_adapter_layer25_seed20260904.pt	231856
+checkpoints/actor_cv6/fold3_decision_adapter_layer25_seed20260905.pt	231856
+checkpoints/actor_cv6/fold3_full_sequence_adapter_layer22_seed20260903.pt	231886
+checkpoints/actor_cv6/fold3_full_sequence_adapter_layer22_seed20260904.pt	231886
+checkpoints/actor_cv6/fold3_full_sequence_adapter_layer22_seed20260905.pt	231886
+checkpoints/actor_cv6/fold3_ordinary_lora_layer22_seed20260903.pt	231838
+checkpoints/actor_cv6/fold3_ordinary_lora_layer22_seed20260904.pt	231838
+checkpoints/actor_cv6/fold3_ordinary_lora_layer22_seed20260905.pt	231838
+checkpoints/actor_cv6/fold4_decision_adapter_layer25_seed20260903.pt	231856
+checkpoints/actor_cv6/fold4_decision_adapter_layer25_seed20260904.pt	231856
+checkpoints/actor_cv6/fold4_decision_adapter_layer25_seed20260905.pt	231856
+checkpoints/actor_cv6/fold4_full_sequence_adapter_layer22_seed20260903.pt	231886
+checkpoints/actor_cv6/fold4_full_sequence_adapter_layer22_seed20260904.pt	231886
+checkpoints/actor_cv6/fold4_full_sequence_adapter_layer22_seed20260905.pt	231886
+checkpoints/actor_cv6/fold4_ordinary_lora_layer22_seed20260903.pt	231838
+checkpoints/actor_cv6/fold4_ordinary_lora_layer22_seed20260904.pt	231838
+checkpoints/actor_cv6/fold4_ordinary_lora_layer22_seed20260905.pt	231838
+checkpoints/actor_cv6/fold5_decision_adapter_layer25_seed20260903.pt	231856
+checkpoints/actor_cv6/fold5_decision_adapter_layer25_seed20260904.pt	231856
+checkpoints/actor_cv6/fold5_decision_adapter_layer25_seed20260905.pt	231856
+checkpoints/actor_cv6/fold5_full_sequence_adapter_layer22_seed20260903.pt	231886
+checkpoints/actor_cv6/fold5_full_sequence_adapter_layer22_seed20260904.pt	231886
+checkpoints/actor_cv6/fold5_full_sequence_adapter_layer22_seed20260905.pt	231886
+checkpoints/actor_cv6/fold5_ordinary_lora_layer22_seed20260903.pt	231838
+checkpoints/actor_cv6/fold5_ordinary_lora_layer22_seed20260904.pt	231838
+checkpoints/actor_cv6/fold5_ordinary_lora_layer22_seed20260905.pt	231838
+checkpoints/actor_cv6/fold6_decision_adapter_layer25_seed20260903.pt	231856
+checkpoints/actor_cv6/fold6_decision_adapter_layer25_seed20260904.pt	231856
+checkpoints/actor_cv6/fold6_decision_adapter_layer25_seed20260905.pt	231856
+checkpoints/actor_cv6/fold6_full_sequence_adapter_layer22_seed20260903.pt	231886
+checkpoints/actor_cv6/fold6_full_sequence_adapter_layer22_seed20260904.pt	231886
+checkpoints/actor_cv6/fold6_full_sequence_adapter_layer22_seed20260905.pt	231886
+checkpoints/actor_cv6/fold6_ordinary_lora_layer22_seed20260903.pt	231838
+checkpoints/actor_cv6/fold6_ordinary_lora_layer22_seed20260904.pt	231838
+checkpoints/actor_cv6/fold6_ordinary_lora_layer22_seed20260905.pt	231838
+checkpoints/adapter_sweep_layer12.pt	231468
+checkpoints/adapter_sweep_layer18.pt	231468
+checkpoints/adapter_sweep_layer22.pt	231468
+checkpoints/adapter_sweep_layer22_full_sequence.pt	231680
+checkpoints/adapter_sweep_layer22_no_pair.pt	231644
+checkpoints/adapter_sweep_layer22_no_preserve.pt	231668
+checkpoints/adapter_sweep_layer22_seed04.pt	231638
+checkpoints/adapter_sweep_layer22_seed05.pt	231638
+checkpoints/adapter_sweep_layer25.pt	231468
+checkpoints/adapter_sweep_layer27.pt	231468
+checkpoints/adapter_sweep_random_layer5.pt	231632
+checkpoints/heldout_actor_adapter_layer22_rank8.pt	231424
+checkpoints/ordinary_lora_layer22_rank8.pt	231824
+checkpoints/qwen_adapter/qwen_decision_adapter_layer25_rank8_seed20260903.pt	231566
+checkpoints/qwen_adapter/qwen_decision_adapter_layer25_rank8_seed20260904.pt	231566
+checkpoints/qwen_adapter/qwen_decision_adapter_layer25_rank8_seed20260905.pt	231566
+checkpoints/qwen_parameter_matched/full_sequence_adapter_layer22_rank8_seed20260903.pt	231438
+checkpoints/qwen_parameter_matched/full_sequence_adapter_layer22_rank8_seed20260904.pt	231438
+checkpoints/qwen_parameter_matched/full_sequence_adapter_layer22_rank8_seed20260905.pt	231438
+checkpoints/qwen_parameter_matched/ordinary_lora_layer22_rank8_seed20260903.pt	231390
+checkpoints/qwen_parameter_matched/ordinary_lora_layer22_rank8_seed20260904.pt	231390
+checkpoints/qwen_parameter_matched/ordinary_lora_layer22_rank8_seed20260905.pt	231390
+code/.gitignore	3249
+code/.gitmodules	158
+code/Dockerfile	614
+code/README.md	1583
+code/README.upstream.md	21852
+code/analyze_activation_patching.py	1411
+code/analyze_actor_cv6.py	4970
+code/analyze_base_factorial.py	1612
+code/analyze_decision_token_patching.py	1702
+code/analyze_layer_trace.py	827
+code/analyze_qwen_replication.py	6462
+code/analyze_stage3_statistics.py	2401
+code/analyze_tess_factorial.py	2531
+code/assets/kimia_framework.png	598697
+code/assets/kimia_logo.png	284013
+code/assets/kimia_radar_chart.png	2385153
+code/assets/kimia_report.pdf	2433108
+code/finetune.py	6764
+code/finetune_codes/README.md	2856
+code/finetune_codes/__init__.py	0
+code/finetune_codes/check_sft_infer.py	843
+code/finetune_codes/configuration_moonshot_kimia.py	2483
+code/finetune_codes/datasets.py	9051
+code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0001.flac	243896
+code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0002.flac	218859
+code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0004.flac	261148
+code/finetune_codes/demo_data/audio_understanding/audios/librispeech_1263-139804-0005.flac	272295
+code/finetune_codes/demo_data/audio_understanding/data.jsonl	2201
+code/finetune_codes/demo_data/audio_understanding/prepare_librispeech_asrtask.py	6000
+code/finetune_codes/ds_config_zero2.json	1227
+code/finetune_codes/ds_config_zero3.json	1497
+code/finetune_codes/extract_semantic_codes.py	1665
+code/finetune_codes/finetune_ds.sh	3112
+code/finetune_codes/model.py	5958
+code/finetune_codes/modeling_kimia.py	35315
+code/finetune_codes/utils.py	0
+code/infer.py	3344
+code/kimia_infer/__init__.py	0
+code/kimia_infer/api/__init__.py	0
+code/kimia_infer/api/kimia.py	12705
+code/kimia_infer/api/prompt_manager.py	9339
+code/kimia_infer/models/__init__.py	0
+code/kimia_infer/models/detokenizer/__init__.py	13849
+code/kimia_infer/models/detokenizer/bigvgan_wrapper.py	3247
+code/kimia_infer/models/detokenizer/flow_matching/dit_block.py	9514
+code/kimia_infer/models/detokenizer/flow_matching/model.py	12883
+code/kimia_infer/models/detokenizer/flow_matching/ode_wrapper.py	9052
+code/kimia_infer/models/detokenizer/flow_matching/scheduler.py	2679
+code/kimia_infer/models/detokenizer/semantic_fm_prefix_streaming.py	13290
+code/kimia_infer/models/detokenizer/vocoder/activations.py	4407
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/__init__.py	0
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/__init__.py	0
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/activation1d.py	2510
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/anti_alias_activation.cpp	977
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/anti_alias_activation_cuda.cu	10328
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/compat.h	893
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/load.py	2594
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/cuda/type_shim.h	5838
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/__init__.py	200
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/act.py	825
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/filter.py	3401
+code/kimia_infer/models/detokenizer/vocoder/alias_free_activation/torch/resample.py	1831
+code/kimia_infer/models/detokenizer/vocoder/bigvgan.py	17251
+code/kimia_infer/models/detokenizer/vocoder/utils.py	3359
+code/kimia_infer/models/tokenizer/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/.gitignore	30
+code/kimia_infer/models/tokenizer/glm4/.gitmodules	119
+code/kimia_infer/models/tokenizer/glm4/LICENSE	11363
+code/kimia_infer/models/tokenizer/glm4/README.md	7739
+code/kimia_infer/models/tokenizer/glm4/README_en.md	6618
+code/kimia_infer/models/tokenizer/glm4/audio_process.py	3164
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/bin/inference.py	5386
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/bin/train.py	5396
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/cosyvoice.py	4204
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/frontend.py	8997
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/cli/model.py	6636
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/dataset/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/dataset/dataset.py	5225
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/dataset/processor.py	37019
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/decoder.py	8878
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow.py	6036
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow_gradtts.py	5995
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow_matching.py	5943
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/flow_matching_dit.py	7551
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/length_regulator.py	1841
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/adp.py	55514
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/blocks.py	11526
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/dit.py	16243
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/dit_v2.py	12471
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/sampling.py	9445
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/stable_diffusion.py	4120
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/stable_diffusion_test.py	3840
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/transformer.py	26682
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/flow/stable/transformer_use_mask.py	27591
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/hifigan/f0_predictor.py	1976
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/hifigan/generator.py	15010
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/llm/llm.py	9184
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/activation.py	3089
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/attention.py	27334
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/convolution.py	5230
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/decoder.py	16591
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/decoder_layer.py	4807
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/embedding.py	11316
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/encoder.py	25175
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/encoder_layer.py	9595
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/label_smoothing_loss.py	3459
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/positionwise_feed_forward.py	4219
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/transformer/subsampling.py	12666
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/block_mask_util.py	1017
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/class_utils.py	2729
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/common.py	3414
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/executor.py	6209
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/file_utils.py	1839
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/frontend_utils.py	4042
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/mask.py	8351
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/scheduler.py	24940
+code/kimia_infer/models/tokenizer/glm4/cosyvoice/utils/train_utils.py	11867
+code/kimia_infer/models/tokenizer/glm4/flow_inference.py	6500
+code/kimia_infer/models/tokenizer/glm4/model_server.py	4552
+code/kimia_infer/models/tokenizer/glm4/requirements.txt	737
+code/kimia_infer/models/tokenizer/glm4/resources/architecture.jpeg	143170
+code/kimia_infer/models/tokenizer/glm4/resources/web_demo.png	143112
+code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/configuration_whisper.py	1725
+code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/generation_whisper.py	94054
+code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/modeling_whisper.py	126930
+code/kimia_infer/models/tokenizer/glm4/speech_tokenizer/utils.py	3769
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.env.example	346
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/PULL_REQUEST_TEMPLATE.md	803
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/codecov.yml	377
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/dependabot.yml	731
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.github/release-drafter.yml	784
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.gitignore	2248
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.pre-commit-config.yaml	1516
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.project-root	81
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/.pylintrc	16268
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/LICENSE	1069
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/MANIFEST.in	352
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/Makefile	1155
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/README.md	8664
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/__init__.py	81
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/default.yaml	97
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/model_checkpoint.yaml	1201
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/model_summary.yaml	252
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/none.yaml	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/callbacks/rich_progress_bar.yaml	172
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/data/hi-fi_en-US_female.yaml	472
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/data/ljspeech.yaml	520
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/data/vctk.yaml	385
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/default.yaml	903
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/fdr.yaml	120
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/limit.yaml	218
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/overfit.yaml	204
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/debug/profiler.yaml	225
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/eval.yaml	335
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/hifi_dataset_piper_phonemizer.yaml	423
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/ljspeech.yaml	332
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/ljspeech_min_memory.yaml	361
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/experiment/multispeaker.yaml	336
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/extras/default.yaml	232
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/hparams_search/mnist_optuna.yaml	1818
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/hydra/default.yaml	608
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/local/.gitkeep	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/aim.yaml	1267
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/csv.yaml	157
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/many_loggers.yaml	118
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/mlflow.yaml	339
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/tensorboard.yaml	258
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/logger/wandb.yaml	522
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/cfm/default.yaml	40
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/decoder/default.yaml	119
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/encoder/default.yaml	417
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/matcha.yaml	328
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/model/optimizer/adam.yaml	70
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/paths/default.yaml	632
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/train.yaml	1557
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/cpu.yaml	51
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/ddp.yaml	104
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/ddp_sim.yaml	115
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/default.yaml	439
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/gpu.yaml	51
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/configs/trainer/mps.yaml	51
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/VERSION	8
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/app.py	13992
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/cli.py	15519
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/data/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/data/components/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/data/text_mel_datamodule.py	7555
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/LICENSE	1068
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/README.md	5621
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/config.py	779
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/denoiser.py	2644
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/env.py	429
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/meldataset.py	6786
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/models.py	11668
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/hifigan/xutils.py	1396
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/baselightningmodule.py	7003
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/decoder.py	14459
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/flow_matching.py	4657
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/text_encoder.py	14845
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/components/transformer.py	13237
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/models/matcha_tts.py	10059
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/onnx/__init__.py	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/onnx/export.py	5386
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/onnx/infer.py	6293
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/__init__.py	1696
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/cleaners.py	3560
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/numbers.py	2249
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/text/symbols.py	635
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/train.py	4613
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/__init__.py	326
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/audio.py	2282
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/generate_data_statistics.py	3269
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/instantiators.py	1828
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/logging_utils.py	1711
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/model.py	2935
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/monotonic_align/__init__.py	646
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/monotonic_align/core.pyx	1236
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/monotonic_align/setup.py	207
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/pylogger.py	720
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/rich_utils.py	3279
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/matcha/utils/utils.py	7159
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/notebooks/.gitkeep	0
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/pyproject.toml	982
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/requirements.txt	904
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/scripts/schedule.sh	207
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/setup.py	1530
+code/kimia_infer/models/tokenizer/glm4/third_party/Matcha-TTS/synthesis.ipynb	590091
+code/kimia_infer/models/tokenizer/glm4/web_demo.py	10792
+code/kimia_infer/models/tokenizer/glm4_tokenizer.py	1250
+code/kimia_infer/models/tokenizer/glm4_utils.py	4121
+code/kimia_infer/models/tokenizer/whisper_Lv3/mel_filters.npz	4271
+code/kimia_infer/models/tokenizer/whisper_Lv3/modeling_whisper.py	71330
+code/kimia_infer/models/tokenizer/whisper_Lv3/whisper.py	7701
+code/kimia_infer/utils/__init__.py	0
+code/kimia_infer/utils/data.py	3835
+code/kimia_infer/utils/sampler.py	6442
+code/kimia_infer/utils/special_tokens.py	1481
+code/pyproject.toml	874
+code/requirements.txt	438
+code/run_actor_cv6.py	16969
+code/run_adapter_asr_check.py	3322
+code/run_adapter_emis_zeroshot.py	5293
+code/run_adapter_sweep.py	8476
+code/run_decision_token_patching.py	4680
+code/run_efficiency_benchmark.py	4855
+code/run_emis_full1248.py	13035
+code/run_emis_temporal_holdout.py	5559
+code/run_expanded_asr_preservation.py	10824
+code/run_heldout_actor_adapter.py	8791
+code/run_high_priority_pipeline.py	3057
+code/run_practical_baselines.py	8536
+code/run_qwen_adapter_replication.py	10369
+code/run_qwen_behavioral_replication.py	10526
+code/run_qwen_parameter_matched_controls.py	11886
+code/run_realistic_robustness.py	11703
+code/run_stage3_asr_preservation.py	4288
+code/run_stage3_noise_robustness.py	6313
+code/run_stage3_tess_preservation.py	4598
+code/test_audios/asr_example.wav	332204
+code/test_audios/multiturn/case1/multiturn_a1.txt	126
+code/test_audios/multiturn/case1/multiturn_a1.wav	476204
+code/test_audios/multiturn/case1/multiturn_q1.wav	103724
+code/test_audios/multiturn/case1/multiturn_q2.wav	144044
+code/test_audios/multiturn/case2/multiturn_a1.txt	63
+code/test_audios/multiturn/case2/multiturn_a1.wav	261164
+code/test_audios/multiturn/case2/multiturn_q1.wav	118146
+code/test_audios/multiturn/case2/multiturn_q2.wav	117164
+code/test_audios/qa_example.wav	118146
+code/validate_emis_full1248.py	2588
+code/validate_low_priority_outputs.py	1573
+docs/data_and_models.md	2821
+docs/limitations.md	2357
+docs/paper_results.md	4422
+docs/release_notes.md	1465
+docs/reproduction.md	4166
+environment/pip_freeze.txt	6301
+environment/pyproject.toml	874
+environment/requirements.txt	438
+manifests/emis_aligned48_manifest.jsonl	8968
+manifests/emis_balanced144_manifest.jsonl	26904
+manifests/kfair_base_pair_manifest.csv	66200
+manifests/kfair_pair_manifest.csv	66200
+manifests/ravdess_eval_manifest.csv	2132
+manifests/ravdess_expanded_manifest.csv	10172
+manifests/ravdess_statement2_manifest.csv	10172
+manifests/tess_base_factorial_manifest.csv	147717
+manifests/tess_base_pair_manifest.csv	193008
+manifests/tess_factorial_manifest.csv	147717
+manifests/tess_pair_manifest.csv	193008
+manifests/text_samples_EMIS.csv	4598
+provenance/CLASSIFIED_OUTPUT_BASENAMES.txt	4288
+provenance/LOCAL_CHANGES.patch	1224
+provenance/OMITTED_OPTIONAL_FILES.txt	187
+provenance/ORIGINAL_OUTPUT_FILES.txt	4204
+provenance/README.md	1044
+provenance/SERVER_CODE_STATUS.txt	614
+provenance/UPSTREAM_COMMIT.txt	41
+provenance/UPSTREAM_REMOTES.txt	119
+provenance/emis_full1248_provenance.json	853
+provenance/realistic_robustness_provenance.json	390
+reports/README.md	1387
+reports/branch_ablation_report_zh.md	4493
+reports/cross_validation_and_qwen_details_zh.md	17963
+reports/cross_validation_and_qwen_summary_zh.md	8144
+reports/emis_full1248_zh.md	6752
+reports/expanded_ablation_report_zh.md	4407
+reports/extended_evaluation_overview_zh.md	16556
+reports/factorial_and_tracing_report_zh.md	17134
+reports/initial_localization_and_repair_zh.md	4612
+reports/initial_preservation_and_robustness_zh.md	6370
+reports/kfair_base_instruct_comparison.md	2999
+reports/kfair_base_tess_report.md	2334
+reports/kfair_eu_comparison_report.md	3596
+reports/kfair_factorial_report.md	3443
+reports/kfair_layer_trace_report.md	1759
+reports/localization_and_repair_report_zh.md	21966
+reports/matched_controls_robustness_asr_zh.md	9532
+reports/repair_baselines_report_zh.md	8862
+reports/stage1_report.md	3506
+results/figures/final_main_results.svg	5160
+results/figures/kfair_base_instruct_layers.svg	2314
+results/figures/kfair_eu_results.svg	1939
+results/figures/kfair_factorial_results.svg	2896
+results/figures/kfair_layer_trace.svg	2127
+results/figures/kfair_model_exposure_matrix.svg	1948
+results/figures/stage1_branch_results.svg	4208
+results/figures/stage2_main_results.svg	5022
+results/logs/actor_cv6.log	117937
+results/logs/adapter_emis_zeroshot.log	2787
+results/logs/adapter_sweep.log	19717
+results/logs/decision_token_patching.log	1162
+results/logs/efficiency_benchmark.log	17900
+results/logs/emis_full1248.log	12017
+results/logs/emis_temporal_holdout.log	1597
+results/logs/expanded_asr_preservation.log	831585
+results/logs/heldout_actor_adapter.log	2443
+results/logs/heldout_actor_adapter_asr.log	19173
+results/logs/high_priority_pipeline.log	21861
+results/logs/high_priority_pipeline_resume.log	25918
+results/logs/practical_baselines.log	7292
+results/logs/qwen_parameter_matched_controls.log	22722
+results/logs/realistic_robustness.log	16313
+results/logs/stage3_asr_preservation.log	35562
+results/logs/stage3_noise_robustness.log	6401
+results/logs/stage3_tess_clean.log	5195
+results/raw_predictions/actor_cv6_baseline_predictions.jsonl	372289
+results/raw_predictions/actor_cv6_test_predictions.jsonl	3596751
+results/raw_predictions/adapter_emis_zeroshot_predictions.jsonl	207179
+results/raw_predictions/adapter_sweep_summary.jsonl	15890
+results/raw_predictions/adapter_sweep_test_predictions.jsonl	703550
+results/raw_predictions/emis_full1248_predictions.jsonl	9578029
+results/raw_predictions/emis_temporal_holdout_predictions.jsonl	417628
+results/raw_predictions/expanded_asr_preservation_predictions.jsonl	1840576
+results/raw_predictions/heldout_actor_adapter_asr.jsonl	10480
+results/raw_predictions/heldout_actor_adapter_predictions.jsonl	144122
+results/raw_predictions/kfair_activation_patching.jsonl	2872069
+results/raw_predictions/kfair_base_factorial_predictions.jsonl	689472
+results/raw_predictions/kfair_base_layer_trace.jsonl	4370011
+results/raw_predictions/kfair_controls.jsonl	338179
+results/raw_predictions/kfair_counterfactual_asr.jsonl	70009
+results/raw_predictions/kfair_decision_token_patching.jsonl	1167135
+results/raw_predictions/kfair_factorial_predictions.jsonl	697844
+results/raw_predictions/kfair_layer_trace.jsonl	4359509
+results/raw_predictions/qwen_adapter_predictions.jsonl	455328
+results/raw_predictions/qwen_behavioral_predictions.jsonl	233450
+results/raw_predictions/qwen_parameter_matched_predictions.jsonl	938900
+results/raw_predictions/ravdess_asr_predictions.jsonl	143325
+results/raw_predictions/ravdess_branch_predictions.jsonl	22979
+results/raw_predictions/ravdess_choice_predictions.jsonl	22775
+results/raw_predictions/ravdess_expanded_predictions.jsonl	110345
+results/raw_predictions/ravdess_statement2_asr_predictions.jsonl	142179
+results/raw_predictions/ravdess_statement2_emotion_predictions.jsonl	110870
+results/raw_predictions/realistic_robustness_predictions.jsonl	1089155
+results/raw_predictions/stage3_asr_preservation_predictions.jsonl	50687
+results/raw_predictions/stage3_noise_robustness_predictions.jsonl	821405
+results/raw_predictions/stage3_tess_clean_predictions.jsonl	250594
+results/raw_predictions/tess_base_factorial_predictions.jsonl	5065714
+results/raw_predictions/tess_factorial_predictions.jsonl	5134829
+results/statistics/actor_cv6_actor_metrics.csv	9902
+results/statistics/actor_cv6_aggregate.csv	2010
+results/statistics/actor_cv6_fold_seed_metrics.csv	7718
+results/statistics/actor_cv6_paired_effects.csv	2096
+results/statistics/actor_cv6_run_summary.jsonl	95169
+results/statistics/adapter_emis_zeroshot_statistics.csv	5927
+results/statistics/efficiency_benchmark.csv	531
+results/statistics/efficiency_benchmark.json	1004
+results/statistics/emis_full1248_analysis.json	8360
+results/statistics/emis_full1248_paired_effects.csv	3495
+results/statistics/emis_full1248_run_summary.jsonl	3777
+results/statistics/emis_full1248_summary.csv	45620
+results/statistics/emis_temporal_holdout_statistics.csv	9791
+results/statistics/expanded_asr_preservation_run_summary.jsonl	15932
+results/statistics/expanded_asr_preservation_summary.csv	1177
+results/statistics/final_asr_statistics.csv	385
+results/statistics/final_emotion_statistics.csv	718
+results/statistics/final_per_emotion.csv	854
+results/statistics/heldout_actor_adapter_asr_summary.csv	62
+results/statistics/heldout_actor_adapter_summary.json	777
+results/statistics/high_priority_pipeline_state.json	117
+results/statistics/kfair_activation_patching_statistics.csv	11559
+results/statistics/kfair_base_factorial_effects.csv	25742
+results/statistics/kfair_base_factorial_statistics.csv	527
+results/statistics/kfair_base_factorial_summary.json	298
+results/statistics/kfair_base_layer_trace_effects.csv	316724
+results/statistics/kfair_base_layer_trace_statistics.csv	5989
+results/statistics/kfair_base_pair_manifest.csv	66200
+results/statistics/kfair_by_emotion_pair.csv	697
+results/statistics/kfair_controls_summary.csv	493
+results/statistics/kfair_counterfactual_asr_summary.csv	126
+results/statistics/kfair_decision_token_patching_statistics.csv	6087
+results/statistics/kfair_factorial_effects.csv	40737
+results/statistics/kfair_factorial_statistics.csv	489
+results/statistics/kfair_factorial_summary.json	281
+results/statistics/kfair_layer_trace_effects.csv	329966
+results/statistics/kfair_layer_trace_statistics.csv	6041
+results/statistics/kfair_pair_manifest.csv	66200
+results/statistics/low_priority_validation.json	933
+results/statistics/practical_baselines_summary.json	3565
+results/statistics/practical_rounds_comparison.csv	585
+results/statistics/qwen_adapter_run_summary.jsonl	4833
+results/statistics/qwen_adapter_summary.json	7028
+results/statistics/qwen_behavioral_statistics.csv	4194
+results/statistics/qwen_behavioral_summary.json	670
+results/statistics/qwen_parameter_matched_paired_effects.csv	907
+results/statistics/qwen_parameter_matched_run_summary.jsonl	11015
+results/statistics/qwen_parameter_matched_summary.csv	803
+results/statistics/qwen_replication_analysis.json	6733
+results/statistics/qwen_replication_comparison.csv	1392
+results/statistics/qwen_replication_paired_effects.csv	1530
+results/statistics/ravdess_asr_summary.csv	302
+results/statistics/ravdess_branch_summary.csv	299
+results/statistics/ravdess_branch_summary.json	2130
+results/statistics/ravdess_choice_summary.csv	314
+results/statistics/ravdess_choice_summary.json	2145
+results/statistics/ravdess_eval_manifest.csv	2132
+results/statistics/ravdess_expanded_manifest.csv	10172
+results/statistics/ravdess_expanded_summary.csv	464
+results/statistics/ravdess_expanded_summary.json	2307
+results/statistics/ravdess_statement2_asr_summary.csv	416
+results/statistics/ravdess_statement2_emotion_summary.csv	460
+results/statistics/ravdess_statement2_emotion_summary.json	2306
+results/statistics/ravdess_statement2_manifest.csv	10172
+results/statistics/realistic_robustness_run_summary.jsonl	8223
+results/statistics/realistic_robustness_summary.csv	2666
+results/statistics/stage2_asr_statistics.csv	273
+results/statistics/stage2_emotion_statistics.csv	807
+results/statistics/stage2_per_emotion.csv	835
+results/statistics/stage3_asr_preservation_summary.csv	277
+results/statistics/stage3_noise_robustness_summary.csv	1268
+results/statistics/stage3_paired_statistics.csv	2318
+results/statistics/stage3_tess_clean_summary.csv	255
+results/statistics/tess_base_by_emotion_pair.csv	673
+results/statistics/tess_base_factorial_effects.csv	356368
+results/statistics/tess_base_factorial_manifest.csv	147717
+results/statistics/tess_base_factorial_statistics.csv	469
+results/statistics/tess_base_factorial_summary.json	257
+results/statistics/tess_base_pair_manifest.csv	193008
+results/statistics/tess_by_emotion_pair.csv	658
+results/statistics/tess_factorial_effects.csv	480031
+results/statistics/tess_factorial_manifest.csv	147717
+results/statistics/tess_factorial_statistics.csv	459
+results/statistics/tess_factorial_summary.json	267
+results/statistics/tess_pair_manifest.csv	193008
+root_scripts/README.md	888
+root_scripts/analyze_tess_factorial.py	2453
+root_scripts/kfair-branches.patch	2588
+root_scripts/lazy-detokenizer.patch	866
+root_scripts/parallel_resume_flash.sh	1578
+root_scripts/run_activation_patching.py	9674
+root_scripts/run_kfair_controls.py	4327
+root_scripts/run_kfair_counterfactual_asr.py	4109
+root_scripts/run_kfair_factorial.py	7296
+root_scripts/run_kfair_layer_trace.py	4769
+root_scripts/run_ravdess_asr.py	3261
+root_scripts/run_ravdess_choice_eval.py	6114
+root_scripts/run_ravdess_eval.py	5954
+root_scripts/run_ravdess_expanded.py	5966
+root_scripts/run_smoke.py	1072
+root_scripts/run_statement2_asr.py	3285
+root_scripts/run_statement2_emotion.py	5998
+root_scripts/run_tess_factorial.py	5290
+root_scripts/test_branches.py	1521
+root_scripts/test_factorial_logits.py	2753
+scripts/check_repository.py	2830
+scripts/reproduce_table2.py	5331

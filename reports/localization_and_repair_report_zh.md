@@ -411,9 +411,9 @@ decision adapter 与原模型的平均差只有约 0.005 ms，已经小于正常
 
 ## 十二、本次新增的主要材料
 
-- `三项优先工作结果_2026-09-03.md`
-- `实践导向第一二轮结果_2026-09-04.md`
-- `实践导向第三轮结果_2026-09-04.md`
+- `initial_localization_and_repair_zh.md`
+- `repair_baselines_report_zh.md`
+- `initial_preservation_and_robustness_zh.md`
 - activation patching 与 decision-token patching 的逐样本记录和统计表
 - EMIS 时间外评测逐样本结果和统计表
 - adapter 选层、多种子、损失消融结果

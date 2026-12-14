@@ -17,6 +17,19 @@ K-FAIR studies how Kimi-Audio uses its discrete and continuous audio representat
 
 The controlled RAVDESS/TESS combinations are **stream-source emotion conflicts**, not different lexical meanings: their text is held fixed, and neither stream is a pure semantic/prosodic representation. EMIS separately tests explicit semantic–prosodic conflicts. See [interpretation and limitations](docs/limitations.md).
 
+## Experimental workflow
+
+```mermaid
+flowchart LR
+    A[Same-speaker, same-text emotion pairs] --> B[2 x 2 native-stream intervention]
+    B --> C[Layer readouts and activation patching]
+    C --> D[Frozen-backbone repair]
+    D --> E[Actor cross-validation]
+    D --> F[External EMIS evaluation]
+    D --> G[Distortions and ASR preservation]
+    H[Qwen behavioral replication] --> I[Qwen repair and matched controls]
+```
+
 ## Main results
 
 RAVDESS six-fold held-out-actor evaluation, all 24 actors. Seeds are averaged within each fold before computing mean ± sample SD across six folds. Values are percentages.
@@ -45,6 +58,7 @@ Requires Python 3.9+ and only its standard library. No audio or model download i
 git clone https://github.com/YutongWu-Elton/KFAIR-Audio-Conflict-Analysis.git
 cd KFAIR-Audio-Conflict-Analysis
 python scripts/reproduce_table2.py --check
+python scripts/check_repository.py
 ```
 
 This recomputes all Table 2 metrics from 11,520 saved prediction records and checks them against the archived aggregate. It prints the table and writes nothing by default. To export:
@@ -67,7 +81,7 @@ The original experiments used an NVIDIA A800 80 GB. The GPU scripts retain the h
 
 | Directory | Contents |
 | --- | --- |
-| `code/` | Kimi upstream implementation plus experiment and analysis scripts |
+| `code/` | [Source guide](code/README.md), project runners and attributed Kimi implementation |
 | `root_scripts/` | Original stream-intervention runners and patches |
 | `scripts/` | Portable result verification tools |
 | `environment/` | Recorded dependency specifications |

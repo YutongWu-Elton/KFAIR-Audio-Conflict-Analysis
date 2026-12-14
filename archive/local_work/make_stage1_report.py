@@ -76,7 +76,7 @@ report = f"""# Kimi-Audio 双分支干预：阶段一实验报告
 
 ![阶段一结果](stage1_branch_results.svg)
 
-## 可交差的观察
+## 实验观察
 
 1. 干预是有效的。自由标签协议中移除连续分支后，相对 Full 的输出翻转率为 {free.loc[free['mode']=='no_continuous','flip_rate_vs_full'].iloc[0]:.0%}；四选一协议中为 {choice.loc[choice['mode']=='no_continuous','flip_rate_vs_full'].iloc[0]:.0%}。这不是“代码没有生效”的空消融。
 2. 连续分支影响很大，但方向并不等同于简单的准确率提升。No continuous 在两套提示下出现明显的类别塌缩/偏置，且两套协议的 accuracy 方向不同，说明生成式分类的提示敏感性很强。

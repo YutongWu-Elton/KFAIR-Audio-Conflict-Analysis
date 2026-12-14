@@ -40,7 +40,7 @@ RAVDESS 核心情绪对的跨流反事实 ASR 共 192 个冲突单元：AB 的 W
 
 Base/Instruct 同设计对照及逐层 tracing 已完成。Base 最终 ME_C=-0.024，接近零；Instruct 为 2.361。逐层结果把最明显的分化定位在第 25–27 层：Base 的弱连续表征在最终读出消失，而 Instruct 在这里发生强放大并保留到输出。详见 `kfair_base_instruct_comparison.md`。
 
-## 尚未完成的老师路线
+## 尚未完成的原始实验计划
 
 - P 组或更强的预训练暴露代理，补全 E/U/P 三组证据。
 - 在定位后的窄层做轻量修复，并复测 SER、ASR 与通用音频能力，验证是否能降低旁路依赖且不伤内容能力。
