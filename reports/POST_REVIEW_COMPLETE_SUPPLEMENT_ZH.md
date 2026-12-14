@@ -2,7 +2,7 @@
 
 日期：2026-09-16  
 项目：KFAIR Audio Conflict Analysis  
-用途：供导师、论文合作者和 Claude Code/其他代码代理精确更新 ICASSP 稿件  
+用途：记录补充实验的方法、运行条件、结果与证据来源
 最终证据仓库：https://github.com/Elton66666/KFAIR-Audio-Conflict-Analysis  
 本轮最终 Git 提交：`91081a1fc7c7eba23fa5b912eebb77a567a1d153`
 

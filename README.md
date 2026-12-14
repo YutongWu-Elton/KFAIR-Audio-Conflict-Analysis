@@ -76,7 +76,7 @@ The original experiments used an NVIDIA A800 80 GB. The GPU scripts retain the h
 | `results/` | Statistics, per-example predictions, figures, and execution logs |
 | `docs/` | Paper-oriented reproduction and interpretation guides |
 | `provenance/` | Source revisions and artifact integrity records |
-| `reports/`, `archive/` | Historical technical records; not the main result specification |
+| `reports/`, `archive/` | Historical experimental records; not the main result specification |
 
 ## Citation
 

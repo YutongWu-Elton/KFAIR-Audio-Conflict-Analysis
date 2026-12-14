@@ -9,7 +9,7 @@ This release reorganizes presentation and adds reproducibility tooling without c
 - Portable standard-library Table 2 recomputation from saved predictions.
 - Automatic Table 2 verification workflow.
 - Checkpoint and source-provenance guides.
-- Historical authoring and navigation documents moved into the archive.
+- Consolidated the experimental timeline and evidence map in the archive.
 - Original snapshot retained at tag `research-snapshot-2026-09`.
 
 ## Checks performed on the server
